@@ -5,6 +5,7 @@ const els = {
   popup: document.getElementById("popup"),
   pet: document.getElementById("pet"),
   name: document.getElementById("pet-name"),
+  nameInput: document.getElementById("name-input"),
   healthValue: document.getElementById("health-value"),
   healthBar: document.getElementById("health-bar"),
   healthFill: document.getElementById("health-fill"),
@@ -16,7 +17,6 @@ const els = {
 };
 
 const MOODS = ["happy", "sad", "sick", "dead"];
-const SPRITES = { happy: "😊", sad: "😢", sick: "🤒", dead: "💀" };
 
 let state = { pet: null, streak: null, stats: null };
 
@@ -75,7 +75,9 @@ function render() {
   els.popup.classList.remove(...MOODS.map((m) => `mood-${m}`));
   els.popup.classList.add(`mood-${mood}`);
 
-  els.pet.textContent = SPRITES[mood];
+  els.pet.src = `../assets/pet/${mood}-128.png`;
+  els.pet.alt = `${pet.name} looks ${mood}`;
+  els.pet.hidden = false;
   els.name.textContent = pet.name;
   els.healthValue.textContent = `${health} / 100`;
   els.healthBar.setAttribute("aria-valuenow", String(health));
@@ -109,6 +111,38 @@ els.revive.addEventListener("click", async () => {
     els.revive.disabled = false;
   }
 });
+
+// ---------- Rename (click the name) ----------
+
+function startRename() {
+  if (!state.pet) return;
+  els.nameInput.value = state.pet.name;
+  els.name.parentElement.hidden = true;
+  els.nameInput.hidden = false;
+  els.nameInput.focus();
+  els.nameInput.select();
+}
+
+async function finishRename(save) {
+  if (els.nameInput.hidden) return;
+  const name = els.nameInput.value.trim().replace(/\s+/g, " ").slice(0, 20);
+  els.nameInput.hidden = true;
+  els.name.parentElement.hidden = false;
+  if (!save || !name || name === state.pet?.name) return;
+  const { pet } = await chrome.storage.local.get("pet");
+  if (pet) await chrome.storage.local.set({ pet: { ...pet, name } });
+  // The storage listener re-renders with the new name.
+}
+
+els.name.addEventListener("click", startRename);
+els.nameInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") finishRename(true);
+  if (event.key === "Escape") {
+    event.preventDefault(); // keep the popup open
+    finishRename(false);
+  }
+});
+els.nameInput.addEventListener("blur", () => finishRename(true));
 
 document.getElementById("open-settings").addEventListener("click", () => {
   chrome.runtime.openOptionsPage();

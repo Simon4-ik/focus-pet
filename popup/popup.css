@@ -26,8 +26,10 @@ body {
 .popup.mood-dead  { --mood-color: #555555; }
 
 .pet {
-  font-size: 72px;
-  line-height: 1;
+  display: block;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
   animation: bounce 1.6s ease-in-out infinite;
   transition: filter 0.4s ease;
 }
@@ -36,15 +38,54 @@ body {
 .mood-sad .pet  { animation-duration: 2.6s; }
 .mood-sick .pet { animation: shiver 0.35s linear infinite; }
 
+.pet[hidden] {
+  display: none;
+}
+
 .mood-dead .pet {
   animation: none;
-  filter: grayscale(1);
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .pet-name {
   margin: 12px 0 14px;
   font-size: 20px;
+}
+
+.pet-name[hidden] {
+  display: none;
+}
+
+.name-button {
+  padding: 2px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: text;
+}
+
+.name-button:hover { background: #f3e6d4; }
+.name-button:focus-visible { outline: 2px solid #4caf6a; outline-offset: 2px; }
+
+.name-input {
+  width: 180px;
+  margin: 10px 0 12px;
+  padding: 4px 8px;
+  border: 1px solid #d9c4a9;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.name-input:focus-visible {
+  border-color: #4caf6a;
+  outline: 2px solid rgba(76, 175, 106, 0.35);
 }
 
 .health {

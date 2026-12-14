@@ -198,11 +198,34 @@ async function rolloverNow() {
 
 // ---------- Badge, revive, messages (milestone 4) ----------
 
+// Same thresholds as the popup and overlay.
+function moodFor(pet) {
+  if (!pet.alive || pet.health <= 0) return "dead";
+  if (pet.health >= 70) return "happy";
+  if (pet.health >= 40) return "sad";
+  return "sick";
+}
+
+// The toolbar icon shows the pet's current face.
+let currentIconMood = null;
+async function updateIcon(pet) {
+  const mood = pet ? moodFor(pet) : "happy";
+  if (mood === currentIconMood) return;
+  await chrome.action.setIcon({
+    path: {
+      16: `assets/pet/${mood}-16.png`,
+      32: `assets/pet/${mood}-32.png`
+    }
+  });
+  currentIconMood = mood;
+}
+
 // Badge shows health; color follows the plan: green > 60, yellow 30-60, red < 30, black when dead.
 async function updateBadge(pet) {
   if (pet === undefined) ({ pet } = await chrome.storage.local.get("pet"));
   if (!pet) {
     await chrome.action.setBadgeText({ text: "" });
+    await updateIcon(null);
     return;
   }
 
@@ -219,6 +242,7 @@ async function updateBadge(pet) {
 
   await chrome.action.setBadgeText({ text });
   await chrome.action.setBadgeBackgroundColor({ color });
+  await updateIcon(pet);
   if (chrome.action.setBadgeTextColor) {
     await chrome.action.setBadgeTextColor({ color: "#ffffff" });
   }

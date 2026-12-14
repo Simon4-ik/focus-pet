@@ -51,12 +51,12 @@
     .sprite {
       position: relative;
       flex: none;
-      font-size: 40px;
-      line-height: 1;
+      line-height: 0;
       animation: bob 1.8s ease-in-out infinite;
     }
     .mood-sick .sprite { animation: shiver 0.35s linear infinite; }
-    .mood-dead .sprite { animation: none; filter: grayscale(1); }
+    .mood-dead .sprite { animation: none; }
+    .sprite img { display: block; width: 44px; height: 44px; image-rendering: pixelated; }
     .sprite.hit { animation: hit 0.5s ease; }
 
     .damage {
@@ -67,6 +67,7 @@
       color: #d93025;
       font-size: 15px;
       font-weight: 800;
+      line-height: 1;
       pointer-events: none;
       animation: float-up 1.2s ease-out forwards;
     }
@@ -118,7 +119,7 @@
       border-radius: 999px;
       cursor: pointer;
     }
-    .card.minimized .sprite { font-size: 24px; }
+    .card.minimized .sprite img { width: 26px; height: 26px; }
     .card.minimized .body { display: none; }
     .card.minimized .mini-health { display: inline; }
     .card.minimized .toggle { align-self: center; margin: 0; }
@@ -155,7 +156,13 @@
   `;
 
   const MOODS = ["happy", "sad", "sick", "dead"];
-  const SPRITES = { happy: "😊", sad: "😢", sick: "🤒", dead: "💀" };
+  function spriteUrl(mood) {
+    try {
+      return chrome.runtime.getURL(`assets/pet/${mood}-128.png`);
+    } catch {
+      return ""; // extension was reloaded; this copy is orphaned
+    }
+  }
 
   // ---------- DOM ----------
 
@@ -164,7 +171,7 @@
   root.innerHTML = `
     <style>${CSS}</style>
     <div class="card" role="status" aria-live="polite" hidden>
-      <div class="sprite" aria-hidden="true"></div>
+      <div class="sprite" aria-hidden="true"><img alt=""></div>
       <span class="mini-health"></span>
       <div class="body">
         <div class="title"><span class="name"></span><span class="health"></span></div>
@@ -178,6 +185,7 @@
   const els = {
     card: root.querySelector(".card"),
     sprite: root.querySelector(".sprite"),
+    spriteImg: root.querySelector(".sprite img"),
     miniHealth: root.querySelector(".mini-health"),
     name: root.querySelector(".name"),
     health: root.querySelector(".health"),
@@ -255,11 +263,12 @@
     els.card.classList.add(`mood-${mood}`);
     els.card.classList.toggle("minimized", minimized);
 
-    // Sprite text is set via a text node so the floating "-5" child survives updates.
-    if (els.sprite.firstChild && els.sprite.firstChild.nodeType === Node.TEXT_NODE) {
-      els.sprite.firstChild.nodeValue = SPRITES[mood];
-    } else {
-      els.sprite.prepend(document.createTextNode(SPRITES[mood]));
+    if (els.spriteImg.dataset.mood !== mood) {
+      const url = spriteUrl(mood);
+      if (url) {
+        els.spriteImg.src = url;
+        els.spriteImg.dataset.mood = mood;
+      }
     }
 
     els.name.textContent = pet.name;

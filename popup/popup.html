@@ -7,8 +7,9 @@
 </head>
 <body>
   <main class="popup" id="popup">
-    <div class="pet" id="pet" aria-hidden="true">🥚</div>
-    <h1 class="pet-name" id="pet-name">...</h1>
+    <img class="pet" id="pet" alt="" width="96" height="96" hidden>
+    <h1 class="pet-name"><button type="button" class="name-button" id="pet-name" title="Click to rename">...</button></h1>
+    <input type="text" class="name-input" id="name-input" maxlength="20" aria-label="Pet name" autocomplete="off" spellcheck="false" hidden>
 
     <div class="health">
       <div class="health-label">

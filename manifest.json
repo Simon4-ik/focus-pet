@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Pet",
+  "version": "0.1.0",
+  "description": "A virtual pet that gets hurt when you scroll distracting sites and heals when you stay focused.",
+  "permissions": ["storage", "alarms", "tabs", "scripting"],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.youtube.com/*"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Focus Pet",
+    "default_popup": "popup/popup.html"
+  }
+}

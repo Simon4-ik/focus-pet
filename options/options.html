@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Pet settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <span class="logo" aria-hidden="true">😊</span>
+      <div>
+        <h1>Focus Pet settings</h1>
+        <p class="subtitle">Changes save automatically.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="pet-heading">
+      <h2 id="pet-heading">Your pet</h2>
+      <label class="field">
+        <span class="field-label">Name</span>
+        <input type="text" id="pet-name" maxlength="20" autocomplete="off" spellcheck="false">
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="sites-heading">
+      <h2 id="sites-heading">Blocked sites</h2>
+      <p class="hint">Time on these sites hurts your pet. Subdomains count too: <code>instagram.com</code> also covers <code>www.</code> and <code>m.instagram.com</code>.</p>
+
+      <ul class="site-list" id="site-list"></ul>
+      <p class="empty" id="sites-empty" hidden>No blocked sites. Your pet is safe, but so is your scrolling.</p>
+
+      <form class="add-site" id="add-site" novalidate>
+        <input type="text" id="new-site" placeholder="reddit.com" aria-label="Site to block" autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <p class="form-message" id="site-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Rules</h2>
+
+      <label class="field">
+        <span class="field-label">Damage per minute on a blocked site</span>
+        <span class="range-row">
+          <input type="range" id="damage" min="1" max="20" step="1">
+          <output id="damage-value" for="damage"></output>
+        </span>
+        <span class="hint" id="damage-hint"></span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Heal +1 health every</span>
+        <span class="range-row">
+          <input type="range" id="heal" min="1" max="60" step="1">
+          <output id="heal-value" for="heal"></output>
+        </span>
+        <span class="hint">Counted while you're off blocked sites.</span>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="overlay-enabled">
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <span>
+          <span class="field-label">Show the pet on blocked sites</span>
+          <span class="hint">A small card in the corner of the page.</span>
+        </span>
+      </label>
+    </section>
+
+    <section class="card danger" aria-labelledby="danger-heading">
+      <h2 id="danger-heading">Start over</h2>
+      <p class="hint">Resets your pet, streak, stats and settings to the defaults.</p>
+      <button type="button" class="btn btn-danger" id="reset">Reset everything</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>Saved</div>
+
+  <script src="options.js"></script>
+</body>
+</html>

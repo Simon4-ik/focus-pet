@@ -1,0 +1,177 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 280px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fdf6ec;
+  color: #3a2e25;
+}
+
+.popup {
+  --mood-color: #4caf6a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+/* Mood colors drive the health bar */
+.popup.mood-happy { --mood-color: #4caf6a; }
+.popup.mood-sad   { --mood-color: #e0a800; }
+.popup.mood-sick  { --mood-color: #d93025; }
+.popup.mood-dead  { --mood-color: #555555; }
+
+.pet {
+  font-size: 72px;
+  line-height: 1;
+  animation: bounce 1.6s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+/* Sad pets bounce slower, sick pets shiver */
+.mood-sad .pet  { animation-duration: 2.6s; }
+.mood-sick .pet { animation: shiver 0.35s linear infinite; }
+
+.mood-dead .pet {
+  animation: none;
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+
+.pet-name {
+  margin: 12px 0 14px;
+  font-size: 20px;
+}
+
+.health {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.health-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a6a5c;
+}
+
+#health-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.health-track {
+  height: 12px;
+  border-radius: 6px;
+  background: #ead9c4;
+  overflow: hidden;
+}
+
+.health-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 6px;
+  background: var(--mood-color);
+  transition: width 0.6s ease, background-color 0.6s ease;
+}
+
+.status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #7a6a5c;
+}
+
+.mood-dead .status {
+  color: #3a2e25;
+  font-weight: 600;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #ead9c4;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-icon {
+  width: 18px;
+  text-align: center;
+}
+
+.revive {
+  margin-top: 14px;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #3a2e25;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.revive:hover { background: #57463a; }
+.revive:focus-visible { outline: 2px solid #4caf6a; outline-offset: 2px; }
+.revive:disabled { opacity: 0.6; cursor: default; }
+
+.revive-note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #9a8a7c;
+}
+
+.settings-link {
+  margin-top: 16px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #7a6a5c;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.settings-link:hover { color: #3a2e25; background: #f3e6d4; }
+.settings-link:focus-visible { outline: 2px solid #4caf6a; outline-offset: 2px; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shiver {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px) rotate(-2deg); }
+  75% { transform: translateX(2px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet,
+  .mood-sad .pet,
+  .mood-sick .pet {
+    animation: none;
+  }
+  .health-fill {
+    transition: none;
+  }
+}

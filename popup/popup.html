@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Focus Pet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup" id="popup">
+    <div class="pet" id="pet" aria-hidden="true">🥚</div>
+    <h1 class="pet-name" id="pet-name">...</h1>
+
+    <div class="health">
+      <div class="health-label">
+        <span>Health</span>
+        <span id="health-value">--</span>
+      </div>
+      <div class="health-track" role="progressbar" aria-label="Pet health" aria-valuemin="0" aria-valuemax="100" id="health-bar">
+        <div class="health-fill" id="health-fill"></div>
+      </div>
+    </div>
+
+    <p class="status" id="status">Loading your pet...</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-icon" aria-hidden="true">🔥</span>
+        <span id="streak">0 days</span>
+      </div>
+      <div class="stat">
+        <span class="stat-icon" aria-hidden="true">📱</span>
+        <span id="today-minutes">0 min on blocked sites</span>
+      </div>
+    </div>
+
+    <button type="button" class="revive" id="revive" hidden>Revive</button>
+    <p class="revive-note" id="revive-note" hidden>Reviving resets your streak.</p>
+
+    <button type="button" class="settings-link" id="open-settings">⚙️ Settings</button>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
